@@ -1,13 +1,13 @@
 [bits 32]
-
-section .multiboot
-    dd 0x1BADB002        ; magic number GRUB
-    dd 0x00              ; flags
-    dd -(0x1BADB002)     ; checksum
-
 section .text
-[global _start]
+        align 4
+        dd 0x1BADB002            
+        dd 0x00
+        dd -(0x1BADB002 + 0x00)
+
+global _start
+extern kernel_main               
 
 _start:
-    call kernel_main     ; appelle kernel C
-    hlt                  ; arrête le CPU si kernel_main retourne
+        call kernel_main 
+        hlt

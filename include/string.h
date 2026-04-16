@@ -7,7 +7,7 @@ int strcmp(const char* s1, const char* s2);
 // Calcule la longueur d'une chaîne
 int strlen(const char* s);
 
-// Remplit une zone mémoire avec une valeur (utile pour vider des buffers)
+// Remplit une zone mémoire avec une valeur 
 void memset(void* dest, int val, int len);
 
 #endif
